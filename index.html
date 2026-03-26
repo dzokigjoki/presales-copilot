@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presales Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- PDF.js library for PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+  <!-- html2pdf library for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <div class="loading-bar" id="loadingBar"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      Presales Copilot
+    </div>
+    <div class="agent-pills">
+      <div class="agent-pill" id="pill-req">Req. Analyzer</div>
+      <div class="agent-pill" id="pill-arch">Architect</div>
+      <div class="agent-pill" id="pill-est">Estimation</div>
+      <div class="agent-pill" id="pill-price">Pricing</div>
+      <div class="agent-pill" id="pill-proposal">Proposal Gen</div>
+      <div class="agent-pill" id="pill-review">Reviewer</div>
+    </div>
+    <div class="header-meta">MVP · Azure + AI</div>
+  </header>
+
+  <div class="main">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-label">Wizard Steps</div>
+      <div id="stepNav"></div>
+    </nav>
+
+    <!-- Content -->
+    <main class="content" id="contentArea"></main>
+
+    <!-- Chat Panel -->
+    <aside class="chat-panel">
+      <div class="chat-header">
+        <div class="ai-dot"></div>
+        Copilot Assistant
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-area">
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chatInput" placeholder="Ask anything about this proposal..." rows="1"></textarea>
+          <button class="chat-send" id="chatSendBtn">→</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
